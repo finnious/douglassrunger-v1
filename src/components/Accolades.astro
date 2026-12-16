@@ -1,0 +1,18 @@
+---
+import { ACCOLADES } from '../lib/site';
+---
+<section class="bg-mist py-16">
+  <div class="container-dr">
+    <h2 class="section-title mb-10">Accolades</h2>
+    <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+      {ACCOLADES.map((a) => (
+        <a href={a.href} class="group flex flex-col bg-white p-6 shadow-sm transition hover:shadow-lg">
+          <img src={a.img} alt={a.alt} class="mx-auto mb-4 h-32 w-auto object-contain" loading="lazy" />
+          <h4 class="font-medium text-navy">{a.title}</h4>
+          {a.text && <p class="mt-2 line-clamp-4 text-sm">{a.text}</p>}
+          <span class="mt-auto pt-4 text-sm font-medium text-royal">Read more →</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+---
+const cards = [
+  { label: 'Family Law', href: '/family-law/', icon: '/wp-content/uploads/2023/12/icon-famlaw.svg', alt: 'douglass runger family law icon' },
+  { label: 'Probate Law', href: '/probate-law/', icon: '/wp-content/uploads/2023/12/icon-problaw.svg', alt: 'douglass runger probate law icon' },
+  { label: 'Memphis Estate Planning Attorneys', href: '/estate-planning/', icon: '/wp-content/uploads/2023/12/icon-estplan.svg', alt: 'douglass runger estate planning icon' },
+];
+---
+<div class="grid gap-8 md:grid-cols-3">
+  {cards.map((c) => (
+    <a href={c.href} class="group flex min-h-[254px] flex-col justify-between bg-navy p-8 shadow-[0_4px_10px_rgba(0,0,0,.3)] transition hover:bg-royal">
+      <img src={c.icon} alt={c.alt} class="mx-auto h-24 w-24" loading="lazy" />
+      <div class="flex items-center justify-between border-t border-white/30 pt-6 text-lg text-white">
+        <h5>{c.label}</h5>
+        <svg class="h-6 w-8 transition group-hover:translate-x-1" fill="none" stroke="white" stroke-width="2" viewBox="0 0 32 24"><path d="M2 12h26M20 4l8 8-8 8"/></svg>
+      </div>
+    </a>
+  ))}
+</div>

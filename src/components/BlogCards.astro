@@ -1,0 +1,29 @@
+---
+import { excerpt } from '../lib/site';
+interface Props { posts: any[]; title?: string; more?: boolean }
+const { posts, title = 'Cases / Blog', more = true } = Astro.props;
+---
+{posts.length > 0 && (
+<section class="py-16">
+  <div class="container-dr">
+    <div class="mb-10 flex flex-wrap items-center justify-between gap-4">
+      <h2 class="font-serif text-4xl text-navy md:text-5xl">{title}</h2>
+      {more && <a href="/blog/" class="font-medium text-royal hover:underline">More blogs →</a>}
+    </div>
+    <div class="grid gap-8 md:grid-cols-3">
+      {posts.map((p) => (
+        <a href={`/blog/${p.slug}/`} class="group flex flex-col bg-white shadow-[0_4px_14px_rgba(0,0,0,.1)]">
+          <div class="aspect-[3/2] overflow-hidden bg-mist">
+            {p.featured?.src && <img src={p.featured.src} alt={p.featured.alt} class="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />}
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <h3 class="text-lg font-semibold text-navy">{p.title}</h3>
+            {p.excerpt && <p class="mt-2 line-clamp-3 text-sm">{excerpt(p.excerpt, 200)}</p>}
+            <span class="mt-auto pt-4 text-sm font-medium text-royal">Read more →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+)}

@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import AttorneyGrid from '../components/AttorneyGrid.astro';
+import FaqCards from '../components/FaqCards.astro';
+import RelatedPractice from '../components/RelatedPractice.astro';
+import BlogCards from '../components/BlogCards.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { ALL_PRACTICE, AREAS, attorney, faq, primaryArea, practicesInArea, blogsInArea, ATTORNEY_ORDER, type PracticeArea } from '../lib/site';
+
+export function getStaticPaths() {
+  return ALL_PRACTICE.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: PracticeArea };
+const area = primaryArea(p);
+const areaInfo = AREAS[area];
+const attys = [...p.attorneys].sort((a, b) => ATTORNEY_ORDER.indexOf(a) - ATTORNEY_ORDER.indexOf(b)).map(attorney).filter(Boolean) as any[];
+const faqs = p.faqs.map(faq).filter(Boolean);
+const related = p.related.length ? p.related : practicesInArea(area).map((x) => x.slug);
+const heroParas = p.hero.paragraphs.length ? p.hero.paragraphs : [p.excerpt];
+const heroImg = p.hero.image?.src ? p.hero.image : p.featured;
+const isHub = p.area.includes('head') || ['business-law', 'elder-law'].includes(p.slug);
+const children = isHub ? practicesInArea(area).filter((x) => x.slug !== p.slug) : [];
+const crumbs = [
+  { name: 'Home', item: '/' },
+  { name: 'Practice Areas', item: '/services/' },
+  ...(!isHub ? [{ name: areaInfo.label, item: `/${areaInfo.hub}/` }] : []),
+  { name: p.title, item: `/${p.slug}/` },
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.item, Astro.site).href })),
+};
+---
+<Base title={p.seo.title || p.title} description={p.seo.description || p.excerpt} image={heroImg?.src} schema={schema}>
+  <section class="bg-mist">
+    <div class="container-dr grid items-center gap-10 py-14 md:grid-cols-2">
+      <div>
+        <nav class="mb-4 text-xs text-gray-500" aria-label="Breadcrumb">
+          {crumbs.map((c, i) => <>{i > 0 && <span class="mx-1">–</span>}{i < crumbs.length - 1 ? <a href={c.item} class="hover:text-royal">{c.name}</a> : <span>{c.name}</span>}</>)}
+        </nav>
+        <h1 class="text-2xl font-normal text-royal">{p.title}</h1>
+        <div class="mt-5 space-y-4 text-lg">
+          {heroParas.map((h) => <p set:html={h} />)}
+        </div>
+        <a href="/contact/" class="btn mt-8 min-w-[300px]">Contact Us</a>
+      </div>
+      {heroImg?.src && (
+        <img src={heroImg.src} alt={heroImg.alt || p.title} class="mx-auto w-full max-w-[480px] border-[6px] border-white object-cover shadow-lg" />
+      )}
+    </div>
+  </section>
+
+  <article class="py-16">
+    <div class="container-dr grid gap-12 lg:grid-cols-[1fr_300px]">
+      <div class="prose-dr" set:html={p.body} />
+      <aside class="space-y-6 lg:sticky lg:top-6 lg:self-start">
+        <div class="bg-navy p-6 text-white">
+          <img src="/wp-content/uploads/2023/12/icon-justice.svg" alt="douglass runger justice icon" class="mb-4 h-14 w-14" loading="lazy" />
+          <p class="font-serif text-2xl">Talk to an attorney</p>
+          <p class="mt-2 text-sm text-white/80">Schedule your case evaluation with Douglass &amp; Runger.</p>
+          <a href="tel:9013885805" class="btn mt-4 w-full">(901) 388-5805</a>
+          <a href="/contact/" class="mt-3 block text-center text-sm underline">or send us a message</a>
+        </div>
+        {children.length > 0 && (
+          <div class="bg-mist p-6">
+            <p class="mb-3 font-serif text-xl text-navy">{areaInfo.label} Services</p>
+            <ul class="space-y-2 text-sm">{children.map((c) => <li><a href={`/${c.slug}/`} class="text-royal hover:underline">{c.title}</a></li>)}</ul>
+          </div>
+        )}
+      </aside>
+    </div>
+  </article>
+
+  {attys.length > 0 && <AttorneyGrid attorneys={attys} title={`${areaInfo.label === 'Elder Law' ? 'Elder Law' : areaInfo.label} Attorneys`} />}
+  <FaqCards faqs={faqs} title={`${areaInfo.label} FAQ's`} />
+  <RelatedPractice slugs={related} exclude={p.slug} />
+  <BlogCards posts={blogsInArea(area, 6)} title="Related Blogs" />
+  <CtaBand />
+</Base>

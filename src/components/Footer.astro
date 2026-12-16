@@ -1,0 +1,46 @@
+---
+import { SITE, DISCLAIMER } from '../lib/site';
+---
+<section class="bg-navy text-white">
+  <div class="container-dr grid gap-10 py-16 md:grid-cols-3">
+    <div>
+      <img src={SITE.logo} alt="Douglass & Runger, PLLC" class="mb-6 h-20 w-auto bg-white p-2" loading="lazy" />
+      <p class="text-sm leading-relaxed text-white/80">Ready to take the first step towards a brighter future? Give us a call or send a message today, and let’s start shaping your tomorrow, together.</p>
+    </div>
+    <div>
+      <h3 class="mb-4 font-serif text-2xl text-white">Visit Us</h3>
+      <ul class="space-y-2 text-sm text-white/90">
+        <li>{SITE.address}</li>
+        <li><a href={SITE.phoneHref} class="hover:text-sky">{SITE.phone}</a></li>
+        <li><a href={`mailto:${SITE.email}`} class="hover:text-sky">{SITE.email}</a></li>
+        <li>{SITE.hours}</li>
+        <li><a href={SITE.mapUrl} target="_blank" rel="noopener" class="underline hover:text-sky">Plan your trip</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="mb-4 font-serif text-2xl text-white">Quick Links</h3>
+      <ul class="grid grid-cols-2 gap-2 text-sm text-white/90">
+        <li><a href="/about-us/" class="hover:text-sky">About Us</a></li>
+        <li><a href="/attorneys/" class="hover:text-sky">Attorneys</a></li>
+        <li><a href="/family-law/" class="hover:text-sky">Family Law</a></li>
+        <li><a href="/probate-law/" class="hover:text-sky">Probate Law</a></li>
+        <li><a href="/estate-planning/" class="hover:text-sky">Estate Planning</a></li>
+        <li><a href="/business-law/" class="hover:text-sky">Business Law</a></li>
+        <li><a href="/elder-law/" class="hover:text-sky">Elder Law</a></li>
+        <li><a href="/blog/" class="hover:text-sky">Blog</a></li>
+        <li><a href="/faq/" class="hover:text-sky">FAQs</a></li>
+        <li><a href="/contact/" class="hover:text-sky">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<footer class="bg-[#03033f] text-white/70">
+  <div class="container-dr py-8 text-xs leading-relaxed">
+    <p>{DISCLAIMER}</p>
+    <p class="mt-4 flex flex-wrap gap-4">
+      <span>© {new Date().getFullYear()} {SITE.name}</span>
+      <a href="/privacy-policy/" class="hover:text-white">Privacy Policy</a>
+      <a href="/disclaimer/" class="hover:text-white">Disclaimer</a>
+    </p>
+  </div>
+</footer>

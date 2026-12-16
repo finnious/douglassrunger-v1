@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import Stats from '../components/Stats.astro';
+import AreaCards from '../components/AreaCards.astro';
+import AttorneyGrid from '../components/AttorneyGrid.astro';
+import Accolades from '../components/Accolades.astro';
+import BlogCards from '../components/BlogCards.astro';
+import { ATTORNEYS_SORTED, BLOG } from '../lib/site';
+
+const blurbs = [
+  {
+    title: 'Family Law', href: '/family-law/',
+    html: `<p>Navigating the end of a marriage can lead to a flood of worries and uncertainties such as, <strong>“Will I still play a significant role in my children’s lives?”</strong> or <strong>“How will a divorce impact my financial well-being?”</strong></p><p>By understanding your deepest concerns and priorities from the start, at Douglass &amp; Runger, we help you craft personalized strategies that focus on what you truly value.</p>`,
+  },
+  {
+    title: 'Probate Support', href: '/probate-law/',
+    html: `<p>Trying to manage an estate is overwhelming when you are still grieving the loss of a loved one. You may find yourself wondering, <strong>“Where do I even start?”</strong> or worry about doing something wrong.</p><p>At Douglass &amp; Runger, we provide clear, step-by-step guidance to help you navigate the probate process, ensuring your loved one’s wishes are honored with the respect and attention they deserve.</p>`,
+  },
+  {
+    title: 'Estate Planning', href: '/estate-planning/',
+    html: `<p>Our approach to estate planning goes beyond drafting documents or Wills and Trusts.</p><p>They serve as <strong>personal representatives</strong> on probate estates and trustees on trusts.</p><p>This unique blend of practical experience and insight allows us to design estate plans to ensure your wishes are honored and your loved ones are protected.</p>`,
+  },
+  {
+    title: 'Business Law', href: '/business-law/',
+    html: `<p>Your dream business deserves more than just legal advice – it deserves a partner who understands the stakes.</p><p>We are here to ensure that every legal detail supports the success and growth of your enterprise.</p><p>Our job is to make sure <strong>your business is protected</strong>, so that your focus can remain on your clients and moving your business forward.</p>`,
+  },
+];
+---
+<Base title="Douglass and Runger - Bartlett, Tennessee Attorneys" description="Douglass & Runger, PLLC is a Bartlett, Tennessee law firm serving the greater Memphis area in family law, probate, estate planning and business law.">
+  <!-- Hero -->
+  <section class="bg-mist">
+    <div class="container-dr grid items-center gap-10 py-16 md:grid-cols-2 md:py-24">
+      <div>
+        <h2 class="font-serif text-5xl leading-tight md:text-6xl">Listen. Strategize. Protect.</h2>
+        <p class="mt-6 text-lg">We’re more than just attorneys; we’re your partners in navigating life’s most pivotal moments.</p>
+        <p class="mt-4 text-lg">
+          Whether it’s a <a class="text-royal underline" href="/divorce/">divorce</a>, <a class="text-royal underline" href="/child-custody/">a child custody battle</a>, <a class="text-royal underline" href="/estate-planning/">estate planning</a>, or <a class="text-royal underline" href="/business-formation/">business formation</a>, our experienced <a class="text-royal underline" href="/about-us/">legal team</a> provides expert advice and unwavering support every step of the way.
+        </p>
+        <a href="/contact/" class="btn mt-8">Contact Us For Your Case Evaluation</a>
+      </div>
+      <div class="relative">
+        <img src="/wp-content/uploads/2025/02/242-300x300.png" alt="family standing in a field at twilight" class="ml-auto aspect-square w-full max-w-[460px] border-8 border-white object-cover shadow-xl" />
+        <div class="absolute -bottom-6 left-0 flex items-center gap-3 bg-white p-4 shadow-lg">
+          <img src="/wp-content/uploads/2023/12/clients.jpg" alt="clients" class="h-12 w-auto" />
+          <p class="font-semibold text-navy">1,000+ Satisfied Clients</p>
+        </div>
+        <img src="/wp-content/uploads/2025/03/2025-Quality-business-awards-logo.png" alt="2025 Quality business awards logo" class="absolute -top-6 right-0 h-28 w-auto drop-shadow-lg" />
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="container-dr">
+      <h2 class="section-title mb-12">Practice Areas</h2>
+      <AreaCards />
+    </div>
+  </section>
+
+  <Stats />
+
+  <section class="py-16">
+    <div class="container-dr">
+      <h2 class="section-title">What makes us different?</h2>
+      <div class="mx-auto mt-6 max-w-3xl space-y-4 text-center text-lg">
+        <p>Our commitment to truly understanding the challenges our clients face is what sets us apart. We recognize that behind every legal matter is a deeply personal story, and when clients come to us, they aren’t looking for accolades—they want <strong>reassurance, guidance, and a clear path forward.</strong></p>
+        <p>At Douglass &amp; Runger we go beyond solving legal problems; we take the time to listen, strategize, and provide compassionate support. Our goal isn’t just to resolve cases—it’s to help our clients <strong>move forward with confidence and peace of mind</strong>.</p>
+      </div>
+      <div class="mt-12 grid gap-8 md:grid-cols-2">
+        {blurbs.map((b) => (
+          <div class="flex flex-col border-t-4 border-royal bg-white p-8 shadow-[0_4px_14px_rgba(0,0,0,.1)]">
+            <h2 class="font-serif text-3xl">{b.title}</h2>
+            <div class="mt-4 space-y-3" set:html={b.html} />
+            <a href={b.href} class="mt-auto pt-6 font-medium text-royal hover:underline">Click here to find out more</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-navy py-16 text-center text-white">
+    <div class="container-dr">
+      <h2 class="font-serif text-4xl text-white md:text-5xl">Our Commitment to You</h2>
+      <p class="mx-auto mt-6 max-w-3xl text-lg text-white/90">We listen. We understand. We act. Your journey to a better life is our mission. When you work with us, you partner with a team committed to making your life easier and your future brighter.</p>
+      <a href="/about-us/" class="btn-outline mt-8">Read more about us</a>
+    </div>
+  </section>
+
+  <AttorneyGrid attorneys={ATTORNEYS_SORTED.slice(0, 6)} title="Attorneys" tag="h2" />
+  <Accolades />
+  <BlogCards posts={BLOG.slice(0, 6)} />
+</Base>

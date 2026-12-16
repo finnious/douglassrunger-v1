@@ -1,0 +1,21 @@
+---
+import { excerpt } from '../lib/site';
+interface Props { faqs: any[]; title?: string; tag?: 'h1'|'h2' }
+const { faqs, title = "FAQ's", tag: Tag = 'h2' } = Astro.props;
+---
+{faqs.length > 0 && (
+<section class="py-16">
+  <div class="container-dr">
+    <Tag class="section-title mb-10">{title}</Tag>
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {faqs.map((f) => (
+        <a href={`/cases-blog/${f.slug}/`} class="flex flex-col border-l-4 border-royal bg-mist p-6 transition hover:bg-white hover:shadow-lg">
+          <h3 class="font-semibold text-navy">{f.title}</h3>
+          <p class="mt-2 text-sm">{excerpt(f.excerpt || f.body, 110)}</p>
+          <span class="mt-auto pt-4 text-sm font-medium text-royal">Read More</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+)}

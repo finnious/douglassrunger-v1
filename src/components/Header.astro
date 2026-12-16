@@ -1,0 +1,97 @@
+---
+import { SITE } from '../lib/site';
+import { NAV } from '../lib/nav';
+const path = Astro.url.pathname;
+---
+<header class="relative z-40 shadow-md">
+  <div class="bg-navy">
+    <div class="container-dr flex h-[82px] items-center justify-between">
+      <a href="/" class="bg-white p-1 md:hidden" aria-label="Douglass & Runger home">
+        <img src={SITE.logo} alt="Douglass Runger Logo White" class="h-[62px] w-auto" />
+      </a>
+      <div class="hidden md:block md:w-[228px]"></div>
+      <ul class="hidden space-y-1 text-sm font-light text-white md:mr-auto md:block md:pl-12">
+        <li><a href={SITE.phoneHref} class="flex items-center gap-3 hover:text-sky"><svg class="h-4 w-4 fill-white" viewBox="0 0 512 512"><path d="M497 361l-112-48a24 24 0 00-28 7l-50 61a371 371 0 01-177-177l61-50a24 24 0 007-28L150 14a24 24 0 00-27-14L18 24A24 24 0 000 48c0 257 208 464 464 464a24 24 0 0024-19l24-104a24 24 0 00-15-28z"/></svg>{SITE.phone}</a></li>
+        <li><a href={`mailto:${SITE.email}`} class="flex items-center gap-3 hover:text-sky"><svg class="h-4 w-4 fill-white" viewBox="0 0 512 512"><path d="M502 191c4-3 10 0 10 5v204c0 27-22 48-48 48H48c-27 0-48-21-48-48V196c0-5 6-8 10-5 22 17 52 39 154 113 21 15 57 48 92 47 36 1 72-32 92-47 102-74 132-96 154-113zM256 320c23 0 57-29 73-41 133-96 143-104 174-128 6-5 9-12 9-19v-19c0-26-21-48-48-48H48C22 64 0 86 0 112v19c0 7 3 14 9 19 31 24 41 32 174 128 16 12 50 41 73 41z"/></svg>{SITE.email}</a></li>
+      </ul>
+      <div class="hidden items-center gap-6 text-white md:flex">
+        <a href={SITE.facebook} aria-label="Facebook" target="_blank" rel="noopener"><svg class="h-5 w-5 fill-white" viewBox="0 0 320 512"><path d="M279 288l14-93h-89v-60c0-25 12-50 52-50h40V6S260 0 225 0c-73 0-121 44-121 125v70H23v93h81v224h100V288z"/></svg></a>
+        <a href={SITE.linkedin} aria-label="LinkedIn" target="_blank" rel="noopener"><svg class="h-5 w-5 fill-white" viewBox="0 0 448 512"><path d="M100 448H7V149h93zM54 108C24 108 0 83 0 53a54 54 0 01108 0c0 30-24 55-54 55zm394 340h-93V302c0-34-1-79-48-79-48 0-55 37-55 76v149h-93V149h89v41h1c13-24 43-48 88-48 94 0 111 62 111 142v164z"/></svg></a>
+      </div>
+      <button id="menu-btn" class="md:hidden text-white p-2" aria-label="Open menu" aria-expanded="false">
+        <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="hidden bg-white md:block">
+    <div class="container-dr relative flex h-[40px] items-center">
+      <a href="/" class="absolute -top-[74px] left-5 bg-white p-2 shadow-[0_4px_12px_rgba(0,0,0,.3)]" aria-label="Douglass & Runger home">
+        <img src={SITE.logo} alt="Douglass Runger Logo White" width="212" height="100" class="h-[90px] w-auto" />
+      </a>
+      <nav class="ml-[228px] flex-1" aria-label="Main">
+        <ul class="flex items-center justify-between text-[15px] text-black">
+          {NAV.map((item) => (
+            <li class="nav-item relative">
+              {item.href ? (
+                <a href={item.href} class:list={['flex items-center gap-2 px-3 py-2 hover:text-royal', (path === item.href) && 'text-royal']}>
+                  {item.label}{item.children && <span class="text-[10px]">▼</span>}
+                </a>
+              ) : (
+                <span class="flex cursor-default items-center gap-2 px-3 py-2">{item.label}<span class="text-[10px]">▼</span></span>
+              )}
+              {item.children && (
+                <ul class="nav-sub absolute left-0 top-full min-w-[240px] bg-white py-2 shadow-lg">
+                  {item.children.map((c) => (
+                    <li class="nav-item relative">
+                      <a href={c.href} class="flex items-center justify-between px-4 py-2 text-sm hover:bg-mist hover:text-royal">{c.label}{c.children && <span class="text-[10px]">▶</span>}</a>
+                      {c.children && (
+                        <ul class="nav-sub absolute left-full top-0 max-h-[70vh] min-w-[260px] overflow-auto bg-white py-2 shadow-lg">
+                          {c.children.map((g) => <li><a href={g.href} class="block px-4 py-2 text-sm hover:bg-mist hover:text-royal">{g.label}</a></li>)}
+                        </ul>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <!-- mobile menu -->
+  <div id="mobile-menu" class="hidden max-h-[80vh] overflow-auto bg-white md:hidden">
+    <div class="h-[40px]"></div>
+    <ul class="divide-y divide-gray-100 px-5 pb-4">
+      {NAV.map((item) => (
+        <li class="py-2">
+          {item.children ? (
+            <details>
+              <summary class="cursor-pointer font-medium text-navy">{item.label}</summary>
+              <ul class="mt-2 space-y-1 pl-3 text-sm">
+                {item.href && <li><a href={item.href} class="block py-1">{item.label} Overview</a></li>}
+                {item.children.map((c) => (
+                  <li>
+                    <a href={c.href} class="block py-1 font-medium">{c.label}</a>
+                    {c.children && <ul class="pl-3">{c.children.map((g) => <li><a href={g.href} class="block py-1 text-gray-600">{g.label}</a></li>)}</ul>}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ) : (
+            <a href={item.href} class="font-medium text-navy">{item.label}</a>
+          )}
+        </li>
+      ))}
+      <li class="py-3"><a href={SITE.phoneHref} class="btn w-full">Call {SITE.phone}</a></li>
+    </ul>
+  </div>
+</header>
+<script>
+  const b = document.getElementById('menu-btn');
+  const m = document.getElementById('mobile-menu');
+  b?.addEventListener('click', () => {
+    const open = m?.classList.toggle('hidden') === false;
+    b.setAttribute('aria-expanded', String(open));
+  });
+</script>

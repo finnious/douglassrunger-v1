@@ -1,0 +1,23 @@
+---
+import { shortName, type Attorney } from '../lib/site';
+interface Props { attorneys: Attorney[]; title?: string; tag?: 'h1' | 'h2' }
+const { attorneys, title = 'Attorneys', tag: Tag = 'h2' } = Astro.props;
+---
+<section class="py-16">
+  <div class="container-dr">
+    <Tag class="section-title mb-10">{title}</Tag>
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {attorneys.map((a) => (
+        <a href={`/attorneys/${a.slug}/`} class="group block bg-white shadow-[0_4px_14px_rgba(0,0,0,.12)]">
+          <div class="aspect-[4/5] overflow-hidden bg-mist">
+            {a.photo && <img src={a.photo.src} alt={a.photo.alt || a.name} class="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105" loading="lazy" />}
+          </div>
+          <div class="p-5 text-center">
+            <h3 class="text-xl font-medium">{shortName(a)}</h3>
+            <p class="mt-1 text-sm text-royal">{a.position}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
